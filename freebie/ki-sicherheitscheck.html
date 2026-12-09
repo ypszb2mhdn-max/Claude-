@@ -7,13 +7,20 @@
 <meta name="description" content="In 5 Minuten prüfen, wie gut Ihr Unternehmen gegen KI-gestützte Angriffe und Risiken durch KI-Nutzung geschützt ist. Kostenlos, mit sofortiger Auswertung.">
 <style>
 /* Keine externen Schriften oder Skripte: DSGVO-freundlich, kann direkt auf starnet-it.de eingebunden werden (starweb.de). */
-:root{--ink:#0b0b10;--muted:#4a5750;--green:#00a862;--green-d:#007a48;--mist:#eafaf2;--line:#d5e0da;--bg:#fff;
-  --ok:#00a862;--mid:#d99100;--bad:#c8361b}
+:root{
+  /* === HAUSFARBEN: hier die Farben von starweb.de eintragen === */
+  --brand:#00a862;      /* Hauptfarbe: Kopfbereich, Buttons, Fortschritt */
+  --brand-dark:#007a48; /* dunklere Variante: Hinweistexte */
+  --brand-light:#eafaf2;/* sehr helle Variante: Hintergrund der Auswertung */
+  --brand-ink:#03150b;  /* Schrift auf der Hauptfarbe (bei dunkler Hauptfarbe: #ffffff) */
+  /* ============================================================ */
+  --ink:#0b0b10;--muted:#4a5750;--line:#d5e0da;--bg:#fff;
+  --ok:#1e9e55;--mid:#d99100;--bad:#c8361b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
 h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header{background:var(--green);color:#03150b;padding:44px 0 36px}
+header{background:var(--brand);color:var(--brand-ink);padding:44px 0 36px}
 .brand{font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 header h1{font-size:clamp(30px,5vw,44px);margin:10px 0 12px}
 header p{font-size:18px;margin:0;max-width:60ch}
@@ -21,8 +28,8 @@ header p{font-size:18px;margin:0;max-width:60ch}
 .facts span::before{content:"✓ ";}
 .sticky{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 .sticky .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;font-size:14px;color:var(--muted)}
-.bar{flex:1;height:8px;background:var(--mist);border-radius:4px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+.bar{flex:1;height:8px;background:var(--brand-light);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .25s}
 section.area{padding:34px 0 8px}
 .area h2{font-size:26px}
 .area .lead{color:var(--muted);margin:6px 0 10px}
@@ -31,17 +38,17 @@ section.area{padding:34px 0 8px}
 .q .why{font-size:14px;color:var(--muted);margin:4px 0 10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:15px;background:#fff}
-.opts label:hover{border-color:var(--green)}
-.opts input{accent-color:var(--green);width:18px;height:18px;margin:0}
-.opts label:has(input:checked){background:var(--mist);border-color:var(--green);font-weight:600}
+.opts label:hover{border-color:var(--brand)}
+.opts input{accent-color:var(--brand);width:18px;height:18px;margin:0}
+.opts label:has(input:checked){background:var(--brand-light);border-color:var(--brand);font-weight:600}
 .q.missing{background:#fff5f2;outline:2px solid var(--bad);outline-offset:6px;border-radius:4px}
 .cta{margin:30px 0 50px;text-align:center}
 button,.btn{font:600 16px inherit;font-family:inherit;min-height:50px;padding:12px 26px;border-radius:6px;border:0;background:var(--ink);color:#fff;cursor:pointer}
-button.green{background:var(--green);color:#03150b}
+button.green{background:var(--brand);color:var(--brand-ink)}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 #hint{color:var(--bad);font-weight:600;min-height:1.5em;margin-top:10px}
-#result{display:none;background:var(--mist);padding:40px 0 50px}
+#result{display:none;background:var(--brand-light);padding:40px 0 50px}
 #result.show{display:block}
 .total{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;border-radius:10px;padding:24px}
 .dial{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:700;color:#fff}
@@ -64,7 +71,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .grid label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .grid input,.grid select{font:16px inherit;font-family:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;width:100%}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0}
-.consent input{margin-top:3px;accent-color:var(--green);width:18px;height:18px;flex:none}
+.consent input{margin-top:3px;accent-color:var(--brand);width:18px;height:18px;flex:none}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 #cmsg{font-weight:600;margin-top:10px;min-height:1.4em}
 footer{color:var(--muted);font-size:13px;padding:24px 0 40px}footer a{color:inherit}
@@ -258,7 +265,7 @@ $('send').addEventListener('click', () => {
   L.push('', 'Unternehmen:', 'Ansprechpartner:', 'Telefon:', 'Wunschtermin:');
   location.href = `mailto:${KONTAKT_EMAIL}?subject=${encodeURIComponent('KI-Sicherheitscheck: Mein Ergebnis')}&body=${encodeURIComponent(L.join('\n'))}`;
   $('cmsg').textContent = 'Ihr E-Mail-Programm öffnet sich mit Ihrem Ergebnis. Ergänzen Sie gern Ihre Kontaktdaten und senden Sie die E-Mail ab.';
-  $('cmsg').style.color = 'var(--green-d)';
+  $('cmsg').style.color = 'var(--brand-dark)';
 });
 progress();
 })();
