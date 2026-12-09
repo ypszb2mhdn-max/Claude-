@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .contact{background:#fff;border-radius:10px;padding:26px;margin-top:28px}
 .contact h3{font-size:23px}
 .contact p{margin:6px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.steps{margin:0 0 18px;padding-left:22px}.steps li{margin-bottom:6px}
 .grid label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .grid input,.grid select{font:16px inherit;font-family:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;width:100%}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0}
@@ -107,30 +107,28 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
 
     <div class="contact" id="kontakt">
       <h3>Kostenloses Auswertungsgespräch (30 Minuten)</h3>
-      <p>Wir gehen Ihr Ergebnis gemeinsam durch und zeigen, welche Schritte in Ihrem Unternehmen den größten Unterschied machen. Persönlich, herstellerübergreifend und unverbindlich.</p>
-      <div class="grid">
-        <label>Name<input id="c-name" autocomplete="name"></label>
-        <label>Unternehmen<input id="c-firma" autocomplete="organization"></label>
-        <label>E-Mail<input id="c-mail" type="email" autocomplete="email"></label>
-        <label>Telefon (optional)<input id="c-tel" type="tel" autocomplete="tel"></label>
-        <label>Mitarbeitende<select id="c-size"><option value="">Bitte wählen</option><option>unter 10</option><option>10 bis 49</option><option>50 bis 249</option><option>250 und mehr</option></select></label>
-      </div>
-      <label class="consent"><input type="checkbox" id="c-ok"><span>Ich bin einverstanden, dass StarNet meine Angaben und mein Testergebnis nutzt, um mich wegen des Auswertungsgesprächs zu kontaktieren.</span></label>
+      <p>Wir gehen Ihr Ergebnis gemeinsam durch und zeigen, welche Schritte in Ihrem Unternehmen den größten Unterschied machen. Persönlich, herstellerübergreifend und unverbindlich, mit einem Ansprechpartner aus Ihrer Region.</p>
+      <ol class="steps">
+        <li><b>Termin wählen:</b> Suchen Sie sich einen freien Termin aus, vor Ort, telefonisch oder per Video.</li>
+        <li><b>Ergebnis mitbringen:</b> Speichern Sie Ihr Ergebnis als PDF oder senden Sie es uns vorab, damit wir uns vorbereiten können.</li>
+      </ol>
       <div class="actions">
-        <button class="green" id="send" type="button">Gespräch anfragen</button>
+        <button class="green" id="book" type="button">Termin jetzt buchen</button>
         <button class="ghost" id="print" type="button">Ergebnis als PDF speichern</button>
+        <button class="ghost" id="send" type="button">Ergebnis per E-Mail senden</button>
       </div>
       <div id="cmsg" role="status"></div>
     </div>
   </div>
 </section>
 
-<footer class="wrap">Dieser Selbsttest ersetzt keine vollständige Sicherheitsprüfung. Ihre Antworten werden nur in Ihrem Browser ausgewertet und erst übermittelt, wenn Sie ein Gespräch anfragen.</footer>
+<footer class="wrap">Dieser Selbsttest ersetzt keine vollständige Sicherheitsprüfung. Ihre Antworten werden nur in Ihrem Browser ausgewertet und nur übermittelt, wenn Sie uns Ihr Ergebnis selbst per E-Mail senden.</footer>
 
 <script>
 (() => {
 // === Anpassen vor der Veröffentlichung ===
-const KONTAKT_EMAIL = 'BITTE-EINTRAGEN@starnet-it.de'; // Empfänger der Gesprächsanfragen
+const BUCHUNGS_URL = '';   // Link zur Online-Terminbuchung (z. B. Microsoft Bookings), leer = Hinweis statt Buchung
+const KONTAKT_EMAIL = 'BITTE-EINTRAGEN@starnet-it.de'; // Empfänger der Ergebnisse
 
 const AREAS = [
  {id:'angriffe', t:'KI-Angriffe erkennen', d:'Kriminelle nutzen KI für täuschend echte E-Mails, gefälschte Stimmen und Videos.', q:[
@@ -248,17 +246,18 @@ $('eval').addEventListener('click', () => {
 });
 
 $('print').addEventListener('click', () => window.print());
+$('book').addEventListener('click', () => {
+  if (BUCHUNGS_URL) { window.open(BUCHUNGS_URL, '_blank', 'noopener'); return; }
+  $('cmsg').textContent = 'Die Online-Terminbuchung wird gerade eingerichtet. Bitte senden Sie uns Ihr Ergebnis per E-Mail, wir melden uns mit Terminvorschlägen.';
+  $('cmsg').style.color = 'var(--mid)';
+});
 $('send').addEventListener('click', () => {
-  const name = $('c-name').value.trim(), mail = $('c-mail').value.trim();
-  if (!name || !mail || !$('c-mail').checkValidity()) { $('cmsg').textContent = 'Bitte Name und eine gültige E-Mail-Adresse angeben.'; $('cmsg').style.color='var(--bad)'; return; }
-  if (!$('c-ok').checked) { $('cmsg').textContent = 'Bitte bestätigen Sie die Einwilligung.'; $('cmsg').style.color='var(--bad)'; return; }
-  const L = ['Anfrage: Kostenloses Auswertungsgespräch KI-Sicherheitscheck', '',
-    'Name: ' + name, 'Unternehmen: ' + ($('c-firma').value.trim() || '–'), 'E-Mail: ' + mail,
-    'Telefon: ' + ($('c-tel').value.trim() || '–'), 'Mitarbeitende: ' + ($('c-size').value || '–'), '',
-    `Ergebnis gesamt: ${last.pct} % (${last.lt})`, ...last.areas.map(x => `- ${x.a.t}: ${x.p} %`), '', 'Antworten:'];
+  const L = ['Mein Ergebnis im KI-Sicherheitscheck', '', `Ergebnis gesamt: ${last.pct} % (${last.lt})`,
+    ...last.areas.map(x => `- ${x.a.t}: ${x.p} %`), '', 'Antworten:'];
   AREAS.forEach(a => a.q.forEach(q => L.push(`${q.id.slice(1)}. ${q.t} → ${OPTS[answer(q)][0]}`)));
-  location.href = `mailto:${KONTAKT_EMAIL}?subject=${encodeURIComponent('KI-Sicherheitscheck: Auswertungsgespräch für ' + ($('c-firma').value.trim() || name))}&body=${encodeURIComponent(L.join('\n'))}`;
-  $('cmsg').textContent = 'Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Bitte senden Sie die E-Mail ab, wir melden uns zeitnah.';
+  L.push('', 'Unternehmen:', 'Ansprechpartner:', 'Telefon:', 'Wunschtermin:');
+  location.href = `mailto:${KONTAKT_EMAIL}?subject=${encodeURIComponent('KI-Sicherheitscheck: Mein Ergebnis')}&body=${encodeURIComponent(L.join('\n'))}`;
+  $('cmsg').textContent = 'Ihr E-Mail-Programm öffnet sich mit Ihrem Ergebnis. Ergänzen Sie gern Ihre Kontaktdaten und senden Sie die E-Mail ab.';
   $('cmsg').style.color = 'var(--green-d)';
 });
 progress();
