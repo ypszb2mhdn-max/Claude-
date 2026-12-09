@@ -6,7 +6,7 @@
 <title>Kostenloser KI-Sicherheitscheck | StarNet</title>
 <meta name="description" content="In 5 Minuten prüfen, wie gut Ihr Unternehmen gegen KI-gestützte Angriffe und Risiken durch KI-Nutzung geschützt ist. Kostenlos, mit sofortiger Auswertung.">
 <style>
-/* Keine externen Schriften oder Skripte: DSGVO-freundlich, kann direkt auf starnet-it.de eingebunden werden. */
+/* Keine externen Schriften oder Skripte: DSGVO-freundlich, kann direkt auf starnet-it.de eingebunden werden (starweb.de). */
 :root{--ink:#0b0b10;--muted:#4a5750;--green:#00a862;--green-d:#007a48;--mist:#eafaf2;--line:#d5e0da;--bg:#fff;
   --ok:#00a862;--mid:#d99100;--bad:#c8361b}
 *{box-sizing:border-box}
@@ -67,7 +67,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .consent input{margin-top:3px;accent-color:var(--green);width:18px;height:18px;flex:none}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 #cmsg{font-weight:600;margin-top:10px;min-height:1.4em}
-footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px}footer a{color:inherit}
 @media(max-width:700px){.areas,.grid{grid-template-columns:minmax(0,1fr)}.total{grid-template-columns:minmax(0,1fr);text-align:center}.dial{margin:0 auto}}
 @media print{header,.sticky,#test,.cta,.contact,footer{display:none!important}#result{display:block!important;background:#fff}.ar,.total{border:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -122,13 +122,13 @@ footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
   </div>
 </section>
 
-<footer class="wrap">Dieser Selbsttest ersetzt keine vollständige Sicherheitsprüfung. Ihre Antworten werden nur in Ihrem Browser ausgewertet und nur übermittelt, wenn Sie uns Ihr Ergebnis selbst per E-Mail senden.</footer>
+<footer class="wrap"><p>StarNet Informations Technologie GmbH · Geiststr. 5a · 59368 Werne · <a href="tel:+492389928700">02389 9287-00</a> · <a href="mailto:info@starweb.de">info@starweb.de</a><br><a href="https://starweb.de/">Impressum</a> · <a href="https://starweb.de/datenschutz.html">Datenschutz</a></p>Dieser Selbsttest ersetzt keine vollständige Sicherheitsprüfung. Ihre Antworten werden nur in Ihrem Browser ausgewertet und nur übermittelt, wenn Sie uns Ihr Ergebnis selbst per E-Mail senden.</footer>
 
 <script>
 (() => {
 // === Anpassen vor der Veröffentlichung ===
 const BUCHUNGS_URL = '';   // Link zur Online-Terminbuchung (z. B. Microsoft Bookings), leer = Hinweis statt Buchung
-const KONTAKT_EMAIL = 'BITTE-EINTRAGEN@starnet-it.de'; // Empfänger der Ergebnisse
+const KONTAKT_EMAIL = 'info@starweb.de'; // Empfänger der Ergebnisse
 
 const AREAS = [
  {id:'angriffe', t:'KI-Angriffe erkennen', d:'Kriminelle nutzen KI für täuschend echte E-Mails, gefälschte Stimmen und Videos.', q:[
