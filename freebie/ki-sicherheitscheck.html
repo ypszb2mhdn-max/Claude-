@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kostenloser KI-Sicherheitscheck | StarNet</title>
+<meta name="description" content="In 5 Minuten prüfen, wie gut Ihr Unternehmen gegen KI-gestützte Angriffe und Risiken durch KI-Nutzung geschützt ist. Kostenlos, mit sofortiger Auswertung.">
+<style>
+/* Keine externen Schriften oder Skripte: DSGVO-freundlich, kann direkt auf starnet-it.de eingebunden werden. */
+:root{--ink:#0b0b10;--muted:#4a5750;--green:#00a862;--green-d:#007a48;--mist:#eafaf2;--line:#d5e0da;--bg:#fff;
+  --ok:#00a862;--mid:#d99100;--bad:#c8361b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{background:var(--green);color:#03150b;padding:44px 0 36px}
+.brand{font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+header h1{font-size:clamp(30px,5vw,44px);margin:10px 0 12px}
+header p{font-size:18px;margin:0;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-weight:600;font-size:15px}
+.facts span::before{content:"✓ ";}
+.sticky{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.sticky .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;font-size:14px;color:var(--muted)}
+.bar{flex:1;height:8px;background:var(--mist);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+section.area{padding:34px 0 8px}
+.area h2{font-size:26px}
+.area .lead{color:var(--muted);margin:6px 0 10px}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q h3{font-size:17.5px;font-weight:600}
+.q .why{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:15px;background:#fff}
+.opts label:hover{border-color:var(--green)}
+.opts input{accent-color:var(--green);width:18px;height:18px;margin:0}
+.opts label:has(input:checked){background:var(--mist);border-color:var(--green);font-weight:600}
+.q.missing{background:#fff5f2;outline:2px solid var(--bad);outline-offset:6px;border-radius:4px}
+.cta{margin:30px 0 50px;text-align:center}
+button,.btn{font:600 16px inherit;font-family:inherit;min-height:50px;padding:12px 26px;border-radius:6px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+button.green{background:var(--green);color:#03150b}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+#hint{color:var(--bad);font-weight:600;min-height:1.5em;margin-top:10px}
+#result{display:none;background:var(--mist);padding:40px 0 50px}
+#result.show{display:block}
+.total{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;border-radius:10px;padding:24px}
+.dial{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:700;color:#fff}
+.total h2{font-size:26px}
+.total p{margin:6px 0 0}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 26px}
+.ar{background:#fff;border-radius:10px;padding:16px 18px;border-top:6px solid var(--line)}
+.ar b{display:block;font-size:15px}
+.ar .pct{font-size:28px;font-weight:700;margin-top:4px}
+.ar small{color:var(--muted)}
+.todo h3{font-size:21px;margin:0 0 10px}
+.todo ol{margin:0;padding-left:22px}
+.todo li{margin:0 0 12px}
+.todo li span{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:3px;color:#fff;margin-right:6px;vertical-align:1px}
+.todo .none{color:var(--muted)}
+.contact{background:#fff;border-radius:10px;padding:26px;margin-top:28px}
+.contact h3{font-size:23px}
+.contact p{margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.grid input,.grid select{font:16px inherit;font-family:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;width:100%}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0}
+.consent input{margin-top:3px;accent-color:var(--green);width:18px;height:18px;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+#cmsg{font-weight:600;margin-top:10px;min-height:1.4em}
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+@media(max-width:700px){.areas,.grid{grid-template-columns:minmax(0,1fr)}.total{grid-template-columns:minmax(0,1fr);text-align:center}.dial{margin:0 auto}}
+@media print{header,.sticky,#test,.cta,.contact,footer{display:none!important}#result{display:block!important;background:#fff}.ar,.total{border:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">StarNet · Ihr Netz aus IT-Experten</div>
+    <h1>Kostenloser KI-Sicherheitscheck</h1>
+    <p>Künstliche Intelligenz macht Angriffe überzeugender und schafft neue Risiken im Arbeitsalltag. Finden Sie in 5 Minuten heraus, wie gut Ihr Unternehmen geschützt ist.</p>
+    <div class="facts"><span>15 Fragen</span><span>Sofortige Auswertung</span><span>Konkrete Tipps</span><span>Ohne Anmeldung</span></div>
+  </div>
+</header>
+
+<div class="sticky" aria-hidden="true"><div class="wrap"><span id="prog">0 von 15 beantwortet</span><div class="bar"><i id="barfill"></i></div></div></div>
+
+<main id="test" class="wrap"></main>
+
+<div class="wrap cta">
+  <button class="green" id="eval" type="button">Auswertung anzeigen</button>
+  <div id="hint" role="status"></div>
+</div>
+
+<section id="result" aria-live="polite">
+  <div class="wrap">
+    <div class="total">
+      <div class="dial" id="dial">0 %</div>
+      <div><h2 id="verdict"></h2><p id="vtext"></p></div>
+    </div>
+    <div class="areas" id="areas"></div>
+    <div class="todo">
+      <h3>Ihre wichtigsten nächsten Schritte</h3>
+      <ol id="todo"></ol>
+    </div>
+
+    <div class="contact" id="kontakt">
+      <h3>Kostenloses Auswertungsgespräch (30 Minuten)</h3>
+      <p>Wir gehen Ihr Ergebnis gemeinsam durch und zeigen, welche Schritte in Ihrem Unternehmen den größten Unterschied machen. Persönlich, herstellerübergreifend und unverbindlich.</p>
+      <div class="grid">
+        <label>Name<input id="c-name" autocomplete="name"></label>
+        <label>Unternehmen<input id="c-firma" autocomplete="organization"></label>
+        <label>E-Mail<input id="c-mail" type="email" autocomplete="email"></label>
+        <label>Telefon (optional)<input id="c-tel" type="tel" autocomplete="tel"></label>
+        <label>Mitarbeitende<select id="c-size"><option value="">Bitte wählen</option><option>unter 10</option><option>10 bis 49</option><option>50 bis 249</option><option>250 und mehr</option></select></label>
+      </div>
+      <label class="consent"><input type="checkbox" id="c-ok"><span>Ich bin einverstanden, dass StarNet meine Angaben und mein Testergebnis nutzt, um mich wegen des Auswertungsgesprächs zu kontaktieren.</span></label>
+      <div class="actions">
+        <button class="green" id="send" type="button">Gespräch anfragen</button>
+        <button class="ghost" id="print" type="button">Ergebnis als PDF speichern</button>
+      </div>
+      <div id="cmsg" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">Dieser Selbsttest ersetzt keine vollständige Sicherheitsprüfung. Ihre Antworten werden nur in Ihrem Browser ausgewertet und erst übermittelt, wenn Sie ein Gespräch anfragen.</footer>
+
+<script>
+(() => {
+// === Anpassen vor der Veröffentlichung ===
+const KONTAKT_EMAIL = 'BITTE-EINTRAGEN@starnet-it.de'; // Empfänger der Gesprächsanfragen
+
+const AREAS = [
+ {id:'angriffe', t:'KI-Angriffe erkennen', d:'Kriminelle nutzen KI für täuschend echte E-Mails, gefälschte Stimmen und Videos.', q:[
+  {t:'Wissen Ihre Mitarbeitenden, dass Phishing-Mails heute dank KI fehlerfrei, persönlich und glaubwürdig formuliert sein können?',
+   w:'Rechtschreibfehler als Warnzeichen gibt es kaum noch.',
+   tip:'Schulen Sie Ihr Team mit aktuellen Beispielen KI-erstellter Phishing-Mails. Merksatz: Druck und Eile sind das Warnzeichen, nicht Tippfehler.'},
+  {t:'Gilt bei Ihnen die feste Regel, dass Zahlungen und geänderte Kontodaten immer über einen zweiten, bekannten Kanal bestätigt werden?',
+   w:'Zum Beispiel ein Rückruf unter der bekannten Nummer, nie unter der Nummer aus der Nachricht.',
+   tip:'Führen Sie eine verbindliche Rückrufregel für Überweisungen und Kontoänderungen ein. Sie schützt auch gegen gefälschte Chef-Anweisungen.'},
+  {t:'Ist Ihr Team darauf vorbereitet, dass Anrufe oder Videocalls mit der Stimme oder dem Gesicht von Vorgesetzten gefälscht sein können?',
+   w:'Wenige Sekunden Audio reichen heute, um eine Stimme zu klonen.',
+   tip:'Vereinbaren Sie für ungewöhnliche Anweisungen ein internes Codewort oder eine Rückfrage, die nur echte Kolleginnen und Kollegen beantworten können.'},
+  {t:'Ist für E-Mail, Cloud-Dienste und Fernzugänge eine Mehr-Faktor-Anmeldung aktiv?',
+   w:'Selbst ein erbeutetes Passwort reicht dann allein nicht aus.',
+   tip:'Aktivieren Sie die Mehr-Faktor-Anmeldung für alle E-Mail-, Cloud- und VPN-Zugänge. Das ist der schnellste und wirksamste Einzelschutz.'},
+  {t:'Gibt es einen klaren Meldeweg für verdächtige Nachrichten, ohne dass Mitarbeitende Ärger befürchten müssen?',
+   w:'Früh gemeldete Vorfälle verursachen deutlich weniger Schaden.',
+   tip:'Legen Sie fest, wem verdächtige Nachrichten gemeldet werden, und loben Sie Meldungen, auch wenn es Fehlalarm war.'}
+ ]},
+ {id:'nutzung', t:'KI sicher nutzen', d:'Wer KI-Tools ohne Regeln einsetzt, riskiert den Abfluss vertraulicher Daten.', q:[
+  {t:'Gibt es schriftliche Regeln, welche KI-Tools im Unternehmen erlaubt sind?',
+   w:'Ohne Regeln entscheidet jede und jeder selbst, oft mit privaten Gratis-Konten.',
+   tip:'Erstellen Sie eine kurze KI-Richtlinie: welche Tools erlaubt sind, wofür und mit welchem Konto. Eine Seite reicht für den Anfang.'},
+  {t:'Ist festgelegt, welche Daten nicht in KI-Tools eingegeben werden dürfen?',
+   w:'Zum Beispiel Kundendaten, Personaldaten, Verträge oder Zugangsdaten.',
+   tip:'Erst Regeln, dann KI: Legen Sie fest, welche Daten in welche KI-Tools dürfen, bevor Ihre Mitarbeitenden es selbst entscheiden.'},
+  {t:'Nutzen Ihre Mitarbeitenden KI über Firmenkonten mit geprüften Datenschutz-Einstellungen statt über private Konten?',
+   w:'Bei vielen Gratis-Diensten können Eingaben zum Training verwendet werden.',
+   tip:'Stellen Sie geprüfte Firmenkonten bereit und schalten Sie die Nutzung von Eingaben zum Training ab, wo der Anbieter das erlaubt.'},
+  {t:'Wissen Sie, welche KI-Funktionen in Ihrer vorhandenen Software bereits aktiv sind?',
+   w:'Etwa in Office-Programmen, Browser-Erweiterungen, Videokonferenzen oder Smartphone-Apps.',
+   tip:'Machen Sie eine Bestandsaufnahme: Welche KI-Funktionen und Erweiterungen sind aktiv, und worauf greifen sie zu?'},
+  {t:'Wurden die Mitarbeitenden, die KI nutzen, im sicheren Umgang damit geschult?',
+   w:'Die EU-KI-Verordnung verlangt seit Februar 2025, dass Unternehmen für ausreichende KI-Kompetenz ihrer Beschäftigten sorgen.',
+   tip:'Planen Sie eine kurze Schulung zum sicheren KI-Einsatz und dokumentieren Sie sie. So erfüllen Sie auch die Kompetenzpflicht der EU-KI-Verordnung.'},
+  {t:'Gibt es eine Person, die für den KI-Einsatz im Unternehmen verantwortlich ist?',
+   w:'Jemand, der Fragen beantwortet, Tools freigibt und Regeln aktuell hält.',
+   tip:'Benennen Sie eine verantwortliche Person für KI. Sie muss keine Expertin sein, aber Ansprechpartner und Entscheider.'}
+ ]},
+ {id:'ernstfall', t:'Vorbereitet für den Ernstfall', d:'Wenn ein Angriff gelingt, entscheidet die Vorbereitung über den Schaden.', q:[
+  {t:'Werden Ihre Backups automatisch erstellt, getrennt aufbewahrt und regelmäßig testweise wiederhergestellt?',
+   w:'Ein Backup, das nie getestet wurde, ist ein Versprechen, kein Schutz.',
+   tip:'Setzen Sie die 3-2-1-Regel um (3 Kopien, 2 Medien, 1 außer Haus oder offline) und testen Sie die Wiederherstellung mindestens zweimal im Jahr.'},
+  {t:'Werden Betriebssysteme, Programme und Firewall zeitnah aktualisiert?',
+   w:'KI hilft Angreifern, bekannte Lücken schneller auszunutzen.',
+   tip:'Automatisieren Sie Updates und ersetzen Sie Systeme, für die es keine Sicherheitsupdates mehr gibt.'},
+  {t:'Haben Mitarbeitende nur die Zugriffsrechte, die sie für ihre Arbeit tatsächlich brauchen?',
+   w:'Je weniger Rechte ein Konto hat, desto weniger kann ein Angreifer damit anrichten.',
+   tip:'Prüfen Sie Zugriffsrechte und Administratorkonten und entfernen Sie alles, was nicht gebraucht wird.'},
+  {t:'Gibt es einen Notfallplan, wer bei einem Angriff was tut und wen anruft?',
+   w:'Im Ernstfall zählt jede Minute, und niemand sollte dann erst nachdenken müssen.',
+   tip:'Schreiben Sie einen einseitigen Notfallplan: Ansprechpartner, Telefonnummern, erste Schritte. Ausgedruckt, nicht nur auf dem Server.'}
+ ]}
+];
+const OPTS = [['Ja',2],['Teilweise',1],['Nein',0],['Weiß nicht',0]];
+let n = 0; AREAS.forEach(a => a.q.forEach(q => q.id = 'q' + (++n)));
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('test').innerHTML = AREAS.map((a, ai) => `<section class="area" id="${a.id}"><h2>${ai+1}. ${a.t}</h2><p class="lead">${a.d}</p>
+ ${a.q.map(q => `<div class="q" id="${q.id}"><h3>${q.id.slice(1)}. ${q.t}</h3><p class="why">${q.w}</p>
+  <div class="opts" role="radiogroup" aria-label="Frage ${q.id.slice(1)}">${OPTS.map((o, oi) =>
+   `<label><input type="radio" name="${q.id}" value="${oi}">${o[0]}</label>`).join('')}</div></div>`).join('')}</section>`).join('');
+
+const answer = q => { const el = document.querySelector(`input[name="${q.id}"]:checked`); return el ? +el.value : null; };
+const all = () => AREAS.flatMap(a => a.q);
+function progress(){
+  const d = all().filter(q => answer(q) !== null).length;
+  $('prog').textContent = `${d} von ${n} beantwortet`;
+  $('barfill').style.width = (d / n * 100) + '%';
+}
+document.addEventListener('change', e => {
+  if (e.target.matches('.opts input')) { e.target.closest('.q').classList.remove('missing'); progress(); $('hint').textContent=''; }
+});
+
+const level = p => p >= 80 ? ['ok','Gut aufgestellt'] : p >= 50 ? ['mid','Lücken vorhanden'] : ['bad','Dringender Handlungsbedarf'];
+const color = l => `var(--${l})`;
+let last = null;
+
+$('eval').addEventListener('click', () => {
+  const open = all().filter(q => answer(q) === null);
+  if (open.length) {
+    open.forEach(q => $(q.id).classList.add('missing'));
+    $('hint').textContent = `Bitte beantworten Sie noch ${open.length === 1 ? 'eine Frage' : open.length + ' Fragen'}. „Weiß nicht“ ist auch eine gute Antwort.`;
+    $(open[0].id).scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  let sum = 0, max = 0; const todos = [];
+  const areas = AREAS.map(a => {
+    let s = 0;
+    a.q.forEach(q => { const v = answer(q); s += OPTS[v][1];
+      if (OPTS[v][1] < 2) todos.push({q, v, area:a.t}); });
+    sum += s; max += a.q.length * 2;
+    return {a, p: Math.round(s / (a.q.length * 2) * 100)};
+  });
+  const pct = Math.round(sum / max * 100), [lv, lt] = level(pct);
+  $('dial').textContent = pct + ' %'; $('dial').style.background = color(lv);
+  $('verdict').textContent = lt;
+  $('vtext').textContent = lv === 'ok'
+    ? 'Ihr Unternehmen hat die wichtigsten Grundlagen umgesetzt. Mit wenigen Schritten schließen Sie die verbleibenden Lücken.'
+    : lv === 'mid'
+    ? 'Einige wichtige Schutzmaßnahmen fehlen noch. Die gute Nachricht: Die meisten lassen sich mit wenig Aufwand umsetzen.'
+    : 'Ihr Unternehmen ist gegen KI-gestützte Angriffe und Datenabfluss derzeit kaum geschützt. Wir empfehlen, zeitnah zu handeln.';
+  $('areas').innerHTML = areas.map(x => { const [l, t] = level(x.p);
+    return `<div class="ar" style="border-top-color:${color(l)}"><b>${x.a.t}</b><div class="pct" style="color:${color(l)}">${x.p} %</div><small>${t}</small></div>`; }).join('');
+  // "Nein" und "Weiß nicht" zuerst, dann "Teilweise"
+  todos.sort((a, b) => OPTS[a.v][1] - OPTS[b.v][1]);
+  $('todo').innerHTML = todos.length ? todos.map(t => {
+    const [lab, col] = OPTS[t.v][1] === 0 ? (t.v === 3 ? ['Klären','mid'] : ['Wichtig','bad']) : ['Ausbauen','mid'];
+    return `<li><span style="background:${color(col)}">${lab}</span>${esc(t.q.tip)}</li>`; }).join('')
+    : '<li class="none">Keine offenen Punkte. Hervorragend! Ein regelmäßiger Check hält den Stand aktuell.</li>';
+  last = {pct, lt, areas, todos};
+  $('result').classList.add('show');
+  $('result').scrollIntoView({behavior:'smooth'});
+});
+
+$('print').addEventListener('click', () => window.print());
+$('send').addEventListener('click', () => {
+  const name = $('c-name').value.trim(), mail = $('c-mail').value.trim();
+  if (!name || !mail || !$('c-mail').checkValidity()) { $('cmsg').textContent = 'Bitte Name und eine gültige E-Mail-Adresse angeben.'; $('cmsg').style.color='var(--bad)'; return; }
+  if (!$('c-ok').checked) { $('cmsg').textContent = 'Bitte bestätigen Sie die Einwilligung.'; $('cmsg').style.color='var(--bad)'; return; }
+  const L = ['Anfrage: Kostenloses Auswertungsgespräch KI-Sicherheitscheck', '',
+    'Name: ' + name, 'Unternehmen: ' + ($('c-firma').value.trim() || '–'), 'E-Mail: ' + mail,
+    'Telefon: ' + ($('c-tel').value.trim() || '–'), 'Mitarbeitende: ' + ($('c-size').value || '–'), '',
+    `Ergebnis gesamt: ${last.pct} % (${last.lt})`, ...last.areas.map(x => `- ${x.a.t}: ${x.p} %`), '', 'Antworten:'];
+  AREAS.forEach(a => a.q.forEach(q => L.push(`${q.id.slice(1)}. ${q.t} → ${OPTS[answer(q)][0]}`)));
+  location.href = `mailto:${KONTAKT_EMAIL}?subject=${encodeURIComponent('KI-Sicherheitscheck: Auswertungsgespräch für ' + ($('c-firma').value.trim() || name))}&body=${encodeURIComponent(L.join('\n'))}`;
+  $('cmsg').textContent = 'Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Bitte senden Sie die E-Mail ab, wir melden uns zeitnah.';
+  $('cmsg').style.color = 'var(--green-d)';
+});
+progress();
+})();
+</script>
+</body>
+</html>
